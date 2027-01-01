@@ -40,7 +40,7 @@ jobs:
                   continue
 
           if raw_data is None:
-              raise SystemExit("تعذر تحميل قائمة البلديات من المصادر المتاحة.")
+              raise SystemExit("Failed to download communes list.")
 
           target = Path("World_Data/Communes/communes.json")
           target.write_text(
