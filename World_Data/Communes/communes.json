@@ -1,0 +1,13 @@
+[
+  {
+    "id": 1,
+    "name_ar": "الجزائر الوسطى",
+    "name_fr": "Alger Centre",
+    "wilaya_code": "16",
+    "wilaya": "Alger",
+    "coordinates": {
+      "lat": 36.7754,
+      "lng": 3.0583
+    }
+  }
+]
