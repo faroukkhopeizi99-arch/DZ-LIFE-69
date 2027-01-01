@@ -42,12 +42,28 @@ jobs:
           if raw_data is None:
               raise SystemExit("Failed to download communes list.")
 
+          items = raw_data if isinstance(raw_data, list) else raw_data.get("communes") or raw_data.get("data") or []
+          normalized = []
+          for idx, item in enumerate(items, start=1):
+              if not isinstance(item, dict):
+                  continue
+              coords = item.get("coordinates")
+              if not isinstance(coords, dict):
+                  coords = {
+                      "lat": item.get("lat") or item.get("latitude") or 0.0,
+                      "lng": item.get("lng") or item.get("lon") or item.get("longitude") or 0.0,
+                  }
+              normalized.append({
+                  "id": item.get("id") or item.get("code") or idx,
+                  "name_ar": item.get("name_ar") or item.get("commune_name_ar") or item.get("ar_name") or item.get("name") or f"Commune {idx}",
+                  "name_fr": item.get("name_fr") or item.get("commune_name_fr") or item.get("name") or "",
+                  "wilaya_code": str(item.get("wilaya_code") or item.get("wilaya_id") or "").zfill(2),
+                  "coordinates": coords,
+              })
+
           target = Path("World_Data/Communes/communes.json")
-          target.write_text(
-              json.dumps(raw_data, ensure_ascii=False, indent=2),
-              encoding="utf-8"
-          )
-          print(f"Saved {len(raw_data) if isinstance(raw_data, list) else 'data'} entries.")
+          target.write_text(json.dumps(normalized, ensure_ascii=False, indent=2), encoding="utf-8")
+          print(f"Saved {len(normalized)} communes.")
           EOF
 
       - name: Validate and build
