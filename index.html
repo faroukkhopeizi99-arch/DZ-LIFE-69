@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DZ-LIFE-69 — معاينة أولية</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #0f172a; color: #f8fafc; padding: 16px; }
+    .bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    input, select, button { padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; }
+    button { background: #16a34a; border: none; font-weight: 700; cursor: pointer; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 12px; }
+    .muted { color: #94a3b8; font-size: 13px; }
+    .mission { background: #14532d; border: 1px solid #22c55e; border-radius: 10px; padding: 12px; margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+  <h2>DZ-LIFE-69 — تجربة البلديات</h2>
+  <div id="mission" class="mission">جاري تحميل البيانات...</div>
+  <div class="bar">
+    <input id="search" type="search" placeholder="ابحث عن بلدية..." />
+    <select id="wilaya"><option value="">كل الولايات</option></select>
+    <button id="randomBtn" type="button">مهمة عشوائية</button>
+  </div>
+  <div id="count" class="muted" style="margin-bottom: 10px;"></div>
+  <div id="list" class="grid"></div>
+
+  <script>
+    const DATA_URL = "World_Data/Communes/communes_game.json";
+    let communes = [];
+
+    const elList = document.getElementById("list");
+    const elSearch = document.getElementById("search");
+    const elWilaya = document.getElementById("wilaya");
+    const elCount = document.getElementById("count");
+    const elMission = document.getElementById("mission");
+
+    function getWilaya(item) {
+      return String(item.wilaya_code ?? item.wilaya_id ?? "").padStart(2, "0");
+    }
+
+    function render() {
+      const q = elSearch.value.trim().toLowerCase();
+      const w = elWilaya.value;
+      const filtered = communes.filter(c => {
+        const name = String(c.name_ar ?? c.name ?? "").toLowerCase();
+        const matchName = !q || name.includes(q) || String(c.id ?? "").includes(q);
+        const matchW = !w || getWilaya(c) === w;
+        return matchName && matchW;
+      });
+
+      elCount.textContent = `النتائج: ${filtered.length} من أصل ${communes.length}`;
+      elList.innerHTML = filtered.slice(0, 120).map(c => {
+        const coords = c.coordinates || {};
+        return `
+          <div class="card">
+            <div><strong>${c.name_ar ?? "بدون اسم"}</strong> <span class="muted">#${c.id ?? "-"}</span></div>
+            <div class="muted">الولاية: ${getWilaya(c) || "-"}</div>
+            <div class="muted">الإحداثيات: ${coords.lat ?? "-"}, ${coords.lng ?? "-"}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function pickMission() {
+      if (!communes.length) return;
+      const c = communes[Math.floor(Math.random() * communes.length)];
+      elMission.innerHTML = `🎯 وجهتك الحالية: <strong>${c.name_ar}</strong> (الولاية ${getWilaya(c)}) — اجمع معلومات المنطقة وابدأ الاستكشاف.`;
+    }
+
+    fetch(DATA_URL)
+      .then(r => r.json())
+      .then(data => {
+        communes = Array.isArray(data) ? data : (data.communes || []);
+        const wilayas = [...new Set(communes.map(getWilaya).filter(Boolean))].sort();
+        elWilaya.innerHTML = `<option value="">كل الولايات</option>` +
+          wilayas.map(w => `<option value="${w}">ولاية ${w}</option>`).join("");
+        render();
+        pickMission();
+      })
+      .catch(() => {
+        elMission.textContent = "تعذر تحميل communes_game.json — تأكد من المسار أو فعّل GitHub Pages.";
+      });
+
+    elSearch.addEventListener("input", render);
+    elWilaya.addEventListener("change", render);
+    document.getElementById("randomBtn").addEventListener("click", pickMission);
+  </script>
+</body>
+</html>
