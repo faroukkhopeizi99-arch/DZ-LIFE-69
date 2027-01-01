@@ -3,449 +3,526 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>DZ-LIFE-69 — محاكي الحياة الجزائرية الكامل</title>
+  <title>DZ-LIFE-69 — مدينة مفتوحة</title>
   <style>
     :root {
-      --bg: #0b1120; --panel: #111827; --panel2: #1e293b; --border: #334155;
-      --text: #f8fafc; --muted: #94a3b8; --green: #16a34a; --blue: #2563eb;
-      --amber: #d97706; --red: #dc2626; --purple: #7c3aed; --teal: #0d9488;
+      --bg:#090e1a; --panel:#111827; --panel2:#1e293b; --border:#334155;
+      --text:#f8fafc; --muted:#94a3b8; --green:#16a34a; --blue:#2563eb;
+      --amber:#d97706; --red:#dc2626; --purple:#7c3aed; --teal:#0d9488;
     }
-    * { box-sizing: border-box; touch-action: manipulation; }
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 10px; }
-    .wrap { max-width: 1300px; margin: 0 auto; display: grid; gap: 10px; }
-    header, .card, .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
-    h1 { margin: 0; font-size: 18px; }
-    h2 { margin: 0 0 8px; font-size: 15px; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 8px; }
-    .stat .k { font-size: 11px; color: var(--muted); }
-    .stat .v { font-size: 14px; font-weight: 700; margin-top: 2px; }
-    .main { display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; }
-    @media (max-width: 960px) { .main { grid-template-columns: 1fr; } }
-    canvas { width: 100%; height: 430px; display: block; background: #10201a; border: 2px solid var(--border); border-radius: 12px; }
-    .hud-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: 8px; }
-    .dpad { display: grid; grid-template-columns: repeat(3, 50px); gap: 5px; user-select: none; }
-    .dpad button, .actions button { padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel2); color: var(--text); font-weight: 700; cursor: pointer; font-size: 12px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 7px; flex: 1; justify-content: flex-end; }
-    .g { background: var(--green) !important; border-color: var(--green) !important; }
-    .b { background: var(--blue) !important; border-color: var(--blue) !important; }
-    .a { background: var(--amber) !important; border-color: var(--amber) !important; }
-    .p { background: var(--purple) !important; border-color: var(--purple) !important; }
-    .t { background: var(--teal) !important; border-color: var(--teal) !important; }
-    .r { background: transparent !important; border-color: var(--red) !important; color: #fca5a5 !important; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
-    .tab { padding: 7px 9px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel2); color: var(--text); font-weight: 700; font-size: 12px; cursor: pointer; }
-    .tab.active { background: var(--blue); border-color: var(--blue); }
-    .list { display: grid; gap: 8px; max-height: 380px; overflow: auto; }
-    .item { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .muted { color: var(--muted); font-size: 12px; }
-    .pill { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #0f172a; border: 1px solid var(--border); color: #cbd5e1; }
-    .log { max-height: 165px; overflow: auto; display: grid; gap: 5px; font-size: 12px; }
-    .log div { background: var(--panel2); padding: 6px 9px; border-radius: 8px; border-right: 3px solid var(--green); }
-    .barrage-banner { background: #450a0a; border: 1px solid #ef4444; color: #fecaca; padding: 9px 12px; border-radius: 10px; display: none; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    * { box-sizing:border-box; touch-action:none; user-select:none; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+    .app { max-width:1280px; margin:0 auto; padding:8px; display:grid; gap:8px; }
+    .top {
+      display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between;
+      background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:8px 12px;
+    }
+    .top h1 { margin:0; font-size:16px; }
+    .chips { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:12px; }
+    .chip { background:var(--panel2); border:1px solid var(--border); padding:4px 8px; border-radius:999px; font-weight:700; }
+    button, select {
+      background:var(--panel2); color:var(--text); border:1px solid var(--border);
+      border-radius:10px; padding:8px 10px; font-weight:700; font-size:12px; cursor:pointer;
+    }
+    .g{background:var(--green);border-color:var(--green)} .b{background:var(--blue);border-color:var(--blue)}
+    .a{background:var(--amber);border-color:var(--amber)} .r{background:var(--red);border-color:var(--red)}
+    .p{background:var(--purple);border-color:var(--purple)} .t{background:var(--teal);border-color:var(--teal)}
+
+    .stage-wrap { position:relative; border-radius:14px; overflow:hidden; border:2px solid var(--border); background:#0f172a; }
+    canvas { display:block; width:100%; height:62vh; min-height:360px; max-height:640px; }
+
+    .toast {
+      position:absolute; top:10px; right:10px; left:10px; pointer-events:none;
+      display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;
+    }
+    .toast span {
+      background:rgba(15,23,42,.88); border:1px solid rgba(148,163,184,.35);
+      padding:6px 10px; border-radius:10px; font-size:12px; font-weight:700;
+    }
+
+    .barrage {
+      position:absolute; inset:auto 12px 12px 12px; z-index:4;
+      background:rgba(69,10,10,.96); border:2px solid #ef4444; border-radius:12px;
+      padding:10px 12px; display:none; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;
+      touch-action:manipulation;
+    }
+
+    .controls {
+      display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:center;
+      background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:10px;
+      touch-action:manipulation;
+    }
+    .dpad { display:grid; grid-template-columns:repeat(3,54px); grid-template-rows:repeat(3,48px); gap:5px; }
+    .dpad button { font-size:16px; padding:0; }
+    .pad-actions { display:flex; flex-wrap:wrap; gap:7px; justify-content:flex-end; }
+    .pad-actions button { padding:11px 13px; font-size:13px; }
+
+    .drawer {
+      background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:10px;
+      display:none; gap:8px; touch-action:manipulation;
+    }
+    .drawer.open { display:grid; }
+    .tabs { display:flex; flex-wrap:wrap; gap:6px; }
+    .tab.active { background:var(--blue); border-color:var(--blue); }
+    .grid-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:8px; }
+    .box { background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:9px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .muted { color:var(--muted); font-size:11px; }
+    .log { max-height:110px; overflow:auto; font-size:12px; display:grid; gap:4px; }
+    .log div { background:var(--panel2); padding:5px 8px; border-radius:7px; border-right:3px solid var(--green); }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div>
-        <h1>DZ-LIFE-69 — محاكي الحياة الجزائرية</h1>
-        <div class="muted" id="modeText">الوضع: ماشي • حرّك اللاعب بالأسهم أو الأزرار</div>
-      </div>
-      <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-        <span class="pill" id="clockPill">اليوم 1 • 08:00</span>
-        <span class="pill" id="weatherPill">☀️ صيف مشمس</span>
-        <button class="t" id="audioBtn" type="button">♪ عرس</button>
-        <button class="b" id="weatherBtn" type="button">تبديل الطقس</button>
-        <button class="r" id="resetBtn" type="button">حفظ جديد</button>
-      </div>
-    </header>
-
-    <div class="barrage-banner" id="barrageBanner">
-      <span id="barrageText">🚨 حاجز أمني (باراج): مراقبة الوثائق والتراخيص!</span>
-      <div style="display:flex; gap:6px;">
-        <button class="g" id="checkPapersBtn" type="button">تقديم الوثائق</button>
-        <button class="a" id="payFineBtn" type="button">دفع مخالفة (-4,000)</button>
-      </div>
+<div class="app">
+  <div class="top">
+    <h1>DZ-LIFE-69</h1>
+    <div class="chips">
+      <span class="chip" id="hudLoc">16 الجزائر</span>
+      <span class="chip" id="hudCash">55,000 دج</span>
+      <span class="chip" id="hudBank">بنك: 20,000</span>
+      <span class="chip" id="hudFuel">⛽ 100%</span>
+      <span class="chip" id="hudEnergy">⚡ 100%</span>
+      <span class="chip" id="hudWeather">☀️ صيف</span>
+      <span class="chip" id="hudTime">ي1 08:00</span>
+      <button class="t" id="audioBtn" type="button">♪ عرس</button>
+      <button class="b" id="drawerBtn" type="button">القائمة / السفر</button>
+      <button class="r" id="resetBtn" type="button">جديد</button>
     </div>
-
-    <section class="stats">
-      <div class="stat"><div class="k">الولاية</div><div class="v" id="locVal">16 - الجزائر</div></div>
-      <div class="stat"><div class="k">الكاش / البنك</div><div class="v" id="moneyVal">55k / 20k</div></div>
-      <div class="stat"><div class="k">الوقود / الحالة</div><div class="v" id="carVal">100% / 100%</div></div>
-      <div class="stat"><div class="k">الطاقة / XP</div><div class="v" id="xpVal">100% • 0</div></div>
-      <div class="stat"><div class="k">الوظيفة / مخالفات</div><div class="v" id="jobVal">حر • 0</div></div>
-    </section>
-
-    <section class="main">
-      <div class="card">
-        <canvas id="world" width="860" height="470"></canvas>
-        <div class="hud-bar">
-          <div class="dpad">
-            <div></div><button type="button" data-dir="up">▲</button><div></div>
-            <button type="button" data-dir="left">◄</button><button type="button" data-dir="down">▼</button><button type="button" data-dir="right">►</button>
-          </div>
-          <div class="actions">
-            <button class="b" id="carBtn" type="button">اركب / انزل</button>
-            <button class="a" id="taxiBtn" type="button">طاكسي (-3,500)</button>
-            <button class="g" id="refuelBtn" type="button">وقود (-2,500)</button>
-            <button class="p" id="restBtn" type="button">راحة (-1,200)</button>
-            <button class="t" id="repairBtn" type="button">صيانة (-2,000)</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="tabs" id="tabs">
-          <button class="tab active" data-tab="travel">سفر</button>
-          <button class="tab" data-tab="jobs">توظيف وشاق</button>
-          <button class="tab" data-tab="biz">مقاهي وأعراس</button>
-          <button class="tab" data-tab="trade">تجارة</button>
-          <button class="tab" data-tab="law">تراخيص وباراج</button>
-        </div>
-        <div id="tabBody" class="list"></div>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>سجل الحياة اليومية</h2>
-      <div class="log" id="logBox"></div>
-    </section>
   </div>
 
-  <script>
-    const WILAYAS = [
-      { code: "16", name: "الجزائر", mult: 1.15, x: 430, y: 145 },
-      { code: "31", name: "وهران", mult: 1.12, x: 175, y: 185 },
-      { code: "25", name: "قسنطينة", mult: 1.08, x: 650, y: 165 },
-      { code: "23", name: "عنابة", mult: 1.10, x: 745, y: 130 },
-      { code: "19", name: "سطيف", mult: 1.06, x: 565, y: 185 },
-      { code: "17", name: "الجلفة", mult: 0.90, x: 410, y: 265 },
-      { code: "07", name: "بسكرة", mult: 0.92, x: 580, y: 270 },
-      { code: "30", name: "ورقلة", mult: 1.22, x: 545, y: 370 },
-      { code: "47", name: "غرداية", mult: 1.04, x: 430, y: 345 },
-      { code: "11", name: "تمنراست", mult: 1.35, x: 460, y: 430 }
-    ];
+  <div class="stage-wrap">
+    <canvas id="c" width="1100" height="640"></canvas>
+    <div class="toast">
+      <span id="hudMode">🚶 ماشي</span>
+      <span id="hudPrompt">قرّب للسيارة أو الطاكسي أو باب مبنى</span>
+    </div>
+    <div class="barrage" id="barrageBox">
+      <strong id="barrageTitle">🚨 باراج الدرك الوطني!</strong>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="g" id="btnPapers" type="button">تقديم الوثائق</button>
+        <button class="a" id="btnFine" type="button">دفع مخالفة (-4,000)</button>
+        <button class="r" id="btnRun" type="button">هروب (خطر!)</button>
+      </div>
+    </div>
+  </div>
 
-    const WEATHERS = [
-      { id: "summer_sun", label: "☀️ صيف مشمس", fuelMult: 1.0, slip: 0, particles: "none" },
-      { id: "winter_rain", label: "🌧️ شتاء ومطر", fuelMult: 1.2, slip: 0.15, particles: "rain" },
-      { id: "winter_snow", label: "❄️ شتاء وثلج", fuelMult: 1.35, slip: 0.25, particles: "snow" }
-    ];
+  <div class="controls">
+    <div class="dpad">
+      <div></div><button type="button" data-k="up">▲</button><div></div>
+      <button type="button" data-k="left">◄</button><button type="button" data-k="down">▼</button><button type="button" data-k="right">►</button>
+    </div>
+    <div class="pad-actions">
+      <button class="b" id="btnInteract" type="button">تفاعل / اركب</button>
+      <button class="a" id="btnTaxi" type="button">نادي طاكسي (-3,500)</button>
+      <button class="g" id="btnFuel" type="button">وقود (-2,500)</button>
+      <button class="p" id="btnRest" type="button">راحة (-1,200)</button>
+      <button class="t" id="btnRepair" type="button">صيانة (-2,000)</button>
+    </div>
+  </div>
 
-    const JOBS = [
-      { id: "gendarme", title: "تجنيد: الدرك الوطني", pay: 15000, energy: 22, xp: 35, hard: false, desc: "مراقبة الطرقات وتأمين الحواجز." },
-      { id: "police", title: "تجنيد: الشرطة", pay: 13500, energy: 20, xp: 30, hard: false, desc: "أمن حضري وتنظيم مرور." },
-      { id: "corp", title: "شركة خاصة (لوجستيك)", pay: 10500, energy: 16, xp: 20, hard: false, desc: "تسيير شحنات وفواتير." },
-      { id: "hard_build", title: "أعمال شاقة: ورشة بناء", pay: 18500, energy: 38, xp: 30, hard: true, desc: "عمل شاق في الشمس/البرد بأجر مرتفع." },
-      { id: "hard_quarry", title: "أعمال شاقة: مقلع وتفريغ", pay: 22000, energy: 45, xp: 40, hard: true, desc: "مناوبة شاقة جداً + استهلاك مرتفع للطاقة." }
-    ];
+  <div class="drawer open" id="drawer">
+    <div class="tabs">
+      <button class="tab active" data-tab="travel">ولايات</button>
+      <button class="tab" data-tab="jobs">توظيف وشاق</button>
+      <button class="tab" data-tab="biz">مقاهي وأعراس</button>
+      <button class="tab" data-tab="trade">تجارة</button>
+      <button class="tab" data-tab="law">وثائق وباراج</button>
+      <button class="tab" data-tab="bank">بنك</button>
+    </div>
+    <div class="grid-list" id="tabBody"></div>
+    <div class="log" id="logBox"></div>
+  </div>
+</div>
 
-    const BIZ = [
-      { id: "cafe", title: "مقهى جزائري", cost: 25000, daily: 8500, eventPay: 6500 },
-      { id: "resto", title: "مطعم أكلات تقليدية", cost: 45000, daily: 15000, eventPay: 11000 },
-      { id: "wedding", title: "وكالة أعراس جزائرية", cost: 60000, daily: 24000, eventPay: 20000 }
-    ];
+<script>
+const WILAYAS = [
+  { code:"16", name:"الجزائر", mult:1.15, theme:"#1d4ed8" },
+  { code:"31", name:"وهران", mult:1.12, theme:"#0284c7" },
+  { code:"25", name:"قسنطينة", mult:1.08, theme:"#7c3aed" },
+  { code:"23", name:"عنابة", mult:1.10, theme:"#0d9488" },
+  { code:"19", name:"سطيف", mult:1.06, theme:"#4f46e5" },
+  { code:"17", name:"الجلفة", mult:0.90, theme:"#d97706" },
+  { code:"07", name:"بسكرة", mult:0.92, theme:"#b45309" },
+  { code:"30", name:"ورقلة", mult:1.22, theme:"#ca8a04" },
+  { code:"47", name:"غرداية", mult:1.04, theme:"#c2410c" },
+  { code:"11", name:"تمنراست", mult:1.35, theme:"#92400e" }
+];
+const WEATHERS = [
+  { id:"sun", label:"☀️ صيف", fuel:1.0, slip:0, p:"none" },
+  { id:"rain", label:"🌧️ مطر", fuel:1.2, slip:0.015, p:"rain" },
+  { id:"snow", label:"❄️ ثلج", fuel:1.35, slip:0.03, p:"snow" }
+];
+const JOBS = [
+  { id:"gendarme", title:"الدرك الوطني", pay:15000, en:22, xp:35, hard:false },
+  { id:"police", title:"الشرطة", pay:13500, en:20, xp:30, hard:false },
+  { id:"corp", title:"شركة خاصة", pay:10500, en:16, xp:20, hard:false },
+  { id:"build", title:"أعمال شاقة: بناء", pay:19000, en:38, xp:35, hard:true },
+  { id:"quarry", title:"أعمال شاقة: مقلع", pay:23000, en:46, xp:45, hard:true }
+];
+const BIZ = [
+  { id:"cafe", title:"مقهى", cost:25000, daily:8500, pay:6500 },
+  { id:"resto", title:"مطعم", cost:45000, daily:15000, pay:11500 },
+  { id:"wedding", title:"أعراس جزائرية", cost:60000, daily:24000, pay:21000 }
+];
+const GOODS = [
+  { id:"dates", name:"تمور دقلة نور", base:1800 },
+  { id:"oil", name:"زيت زيتون", base:3200 },
+  { id:"elec", name:"إلكترونيات", base:6500 }
+];
+const PERMITS = [
+  { id:"car", title:"وثائق السيارة", cost:5000 },
+  { id:"trade", title:"سجل تجاري", cost:6000 },
+  { id:"hall", title:"ترخيص أعراس", cost:8500 }
+];
 
-    const GOODS = [
-      { id: "dates", name: "تمور دقلة نور", base: 1800 },
-      { id: "oil", name: "زيت زيتون", base: 3200 },
-      { id: "elec", name: "إلكترونيات", base: 6500 }
-    ];
+// عالم المدينة (2200x1500)
+const WORLD = { w:2200, h:1500 };
+const BUILDINGS = [
+  { id:"cafe", name:"مقهى", x:320, y:220, w:220, h:130, color:"#78350f", tab:"biz" },
+  { id:"resto", name:"مطعم", x:640, y:220, w:230, h:130, color:"#991b1b", tab:"biz" },
+  { id:"wedding", name:"قاعة أعراس", x:980, y:210, w:280, h:140, color:"#6d28d9", tab:"biz" },
+  { id:"jobs", name:"توظيف / شاق", x:1420, y:220, w:250, h:130, color:"#1e3a8a", tab:"jobs" },
+  { id:"market", name:"السوق", x:320, y:960, w:240, h:130, color:"#065f46", tab:"trade" },
+  { id:"station", name:"محطة وصيانة", x:680, y:970, w:240, h:120, color:"#b45309", tab:"bank" },
+  { id:"gate", name:"بوابة الولايات", x:1520, y:950, w:260, h:135, color:"#0f766e", tab:"travel" }
+];
+const BARRAGE = { x:1120, y:670, w:170, h:130, cooldown:0 };
 
-    const PERMITS = [
-      { id: "car_doc", title: "وثائق السيارة والتأمين", cost: 5000 },
-      { id: "trade_doc", title: "سجل تجاري", cost: 6000 },
-      { id: "hall_doc", title: "ترخيص قاعة وأعراس", cost: 8500 }
-    ];
+const KEY = "dz_life_69_city_v10";
+const initState = () => ({
+  loc:"16", cash:55000, bank:20000, fuel:100, carHp:100, energy:100, xp:0, fines:0,
+  day:1, hour:8, wIdx:0, tab:"travel", job:null,
+  inCar:false, inTaxi:false,
+  p:{ x:520, y:620, angle:0 },
+  car:{ x:460, y:620, angle:0 },
+  taxi:{ x:820, y:740, vx:2.2 },
+  permits:[], ownedBiz:[], inv:{ dates:0, oil:0, elec:0 },
+  barrageActive:false, barrageAgency:"الدرك الوطني",
+  logs:["أنت في شوارع المدينة. حرّك اللاعب للسيارة أو الباب أو الباراج."]
+});
+let S = load();
+function load(){ try{ return {...initState(), ...JSON.parse(localStorage.getItem(KEY)||"{}")}; }catch{ return initState(); } }
+function save(){ localStorage.setItem(KEY, JSON.stringify(S)); }
+function curW(){ return WILAYAS.find(w=>w.code===S.loc)||WILAYAS[0]; }
+function curWeather(){ return WEATHERS[S.wIdx%WEATHERS.length]; }
+function log(m){ S.logs.unshift(`[ي${S.day} ${String(S.hour).padStart(2,"0")}:00] ${m}`); S.logs=S.logs.slice(0,35); renderLog(); save(); }
+function tick(h){
+  S.hour+=h;
+  while(S.hour>=24){
+    S.hour-=24; S.day+=1; S.wIdx=(S.day-1)%WEATHERS.length;
+    const inc=S.ownedBiz.reduce((a,id)=>a+(BIZ.find(b=>b.id===id)?.daily||0),0);
+    if(inc){ S.bank+=inc; log(`دخل يومي للبنك: +${inc.toLocaleString("ar-DZ")} دج.`); }
+  }
+}
 
-    const KEY = "dz_life_69_v8_save";
-    const initState = () => ({
-      loc: "16", cash: 55000, bank: 20000, fuel: 100, carHp: 100, energy: 100, xp: 0,
-      day: 1, hour: 8, weatherIdx: 0, tab: "travel", job: null, fines: 0,
-      inCar: false, barrage: null,
-      player: { x: 425, y: 215 }, carPos: { x: 375, y: 215 }, taxiPos: { x: 525, y: 215 },
-      permits: [], ownedBiz: [], inv: { dates: 0, oil: 0, elec: 0 },
-      logs: ["مرحباً بك في DZ-LIFE-69! جرّب التنقل، الأعمال الشاقة، الأعراس، والباراج الأمني."]
+// موسيقى أعراس
+let actx=null, atimer=null, aon=false;
+function toggleAudio(){
+  if(aon){ clearInterval(atimer); aon=false; document.getElementById("audioBtn").textContent="♪ عرس"; return; }
+  const C=window.AudioContext||window.webkitAudioContext; if(!C) return;
+  if(!actx) actx=new C();
+  const notes=[261.63,293.66,329.63,392,440,523.25]; let i=0; aon=true;
+  document.getElementById("audioBtn").textContent="♪ شغّال";
+  atimer=setInterval(()=>{
+    if(!aon) return;
+    const o=actx.createOscillator(), g=actx.createGain();
+    o.type="triangle"; o.frequency.value=notes[i++%notes.length];
+    g.gain.setValueAtTime(0.04,actx.currentTime); g.gain.exponentialRampToValueAtTime(0.0001,actx.currentTime+0.23);
+    o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime+0.24);
+  },260);
+}
+
+// إدخال
+const keys={up:false,down:false,left:false,right:false};
+window.addEventListener("keydown",e=>{
+  if(e.key==="ArrowUp"||e.key==="w") keys.up=true;
+  if(e.key==="ArrowDown"||e.key==="s") keys.down=true;
+  if(e.key==="ArrowLeft"||e.key==="a") keys.left=true;
+  if(e.key==="ArrowRight"||e.key==="d") keys.right=true;
+});
+window.addEventListener("keyup",e=>{
+  if(e.key==="ArrowUp"||e.key==="w") keys.up=false;
+  if(e.key==="ArrowDown"||e.key==="s") keys.down=false;
+  if(e.key==="ArrowLeft"||e.key==="a") keys.left=false;
+  if(e.key==="ArrowRight"||e.key==="d") keys.right=false;
+});
+document.querySelectorAll("[data-k]").forEach(btn=>{
+  const k=btn.dataset.k;
+  const on=e=>{e.preventDefault();keys[k]=true;};
+  const off=e=>{e.preventDefault();keys[k]=false;};
+  btn.addEventListener("pointerdown",on); btn.addEventListener("pointerup",off); btn.addEventListener("pointerleave",off); btn.addEventListener("pointercancel",off);
+});
+
+const canvas=document.getElementById("c"), ctx=canvas.getContext("2d");
+const drops=Array.from({length:110},()=>({x:Math.random()*1100,y:Math.random()*640,s:5+Math.random()*6}));
+
+function nearBuilding(){
+  for(const b of BUILDINGS){
+    const cx=b.x+b.w/2, cy=b.y+b.h+16;
+    if(Math.hypot(S.p.x-cx, S.p.y-cy)<85) return b;
+  }
+  return null;
+}
+
+function interact(){
+  const b=nearBuilding();
+  if(b){
+    S.tab=b.tab; document.getElementById("drawer").classList.add("open"); renderTab();
+    if(b.id==="station"){ S.cash=Math.max(0,S.cash-2500); S.fuel=100; S.carHp=100; log("محطة الخدمات: وقود وصيانة 100%."); }
+    else if(b.id==="wedding" && S.ownedBiz.includes("wedding")){ toggleAudio(); log("شغّلت أجواء العرس في القاعة."); }
+    else log(`دخلت إلى ${b.name}.`);
+    return;
+  }
+  if(S.inTaxi){ S.inTaxi=false; S.p.x=S.taxi.x; S.p.y=S.taxi.y+34; log("نزلت من الطاكسي."); return; }
+  if(S.inCar){ S.inCar=false; S.p.x=S.car.x; S.p.y=S.car.y+34; log("نزلت من سيارتك."); return; }
+  if(Math.hypot(S.p.x-S.car.x, S.p.y-S.car.y)<75){ S.inCar=true; log("ركبت سيارتك الخاصة."); return; }
+  if(Math.hypot(S.p.x-S.taxi.x, S.p.y-S.taxi.y)<80){
+    if(S.cash<3500) return log("كاش غير كافٍ للطاكسي.");
+    S.cash-=3500; S.inTaxi=true; log("ركبت الطاكسي (-3,500 دج)."); return;
+  }
+  log("ما كاينش باب أو سيارة قريبة بزاف.");
+}
+
+document.getElementById("btnInteract").onclick=interact;
+document.getElementById("btnTaxi").onclick=()=>{
+  if(S.cash<3500) return log("كاش غير كافٍ للطاكسي.");
+  S.cash-=3500; S.taxi.x=S.p.x+35; S.taxi.y=S.p.y; S.inCar=false; S.inTaxi=true;
+  log("الطاكسي وقفلك وركبتو (-3,500 دج).");
+};
+document.getElementById("btnFuel").onclick=()=>{ if(S.cash<2500) return log("كاش غير كافٍ."); S.cash-=2500; S.fuel=100; log("ملأت الوقود 100%."); };
+document.getElementById("btnRest").onclick=()=>{ if(S.cash<1200) return log("كاش غير كافٍ."); S.cash-=1200; S.energy=100; tick(3); log("استرحت."); };
+document.getElementById("btnRepair").onclick=()=>{ if(S.cash<2000) return log("كاش غير كافٍ."); S.cash-=2000; S.carHp=100; log("صيانة السيارة 100%."); };
+document.getElementById("audioBtn").onclick=toggleAudio;
+document.getElementById("drawerBtn").onclick=()=>document.getElementById("drawer").classList.toggle("open");
+document.getElementById("resetBtn").onclick=()=>{ if(aon)toggleAudio(); localStorage.removeItem(KEY); S=initState(); renderAll(); };
+
+document.getElementById("btnPapers").onclick=()=>{
+  const ok=S.permits.includes("car")||["gendarme","police"].includes(S.job);
+  S.barrageActive=false; BARRAGE.cooldown=240;
+  if(ok) log("الوثائق سليمة، الدرك/الشرطة سمحولك تفوت.");
+  else { S.cash=Math.max(0,S.cash-4000); S.fines+=1; log("تنقصك وثائق السيارة: مخالفة -4,000 دج."); }
+};
+document.getElementById("btnFine").onclick=()=>{ S.cash=Math.max(0,S.cash-4000); S.fines+=1; S.barrageActive=false; BARRAGE.cooldown=240; log("دفعت مخالفة الباراج (-4,000 دج)."); };
+document.getElementById("btnRun").onclick=()=>{ S.barrageActive=false; BARRAGE.cooldown=240; S.carHp=Math.max(15,S.carHp-15); S.fines+=1; log("هربت من الباراج! تضررت السيارة + مخالفة."); };
+
+function update(){
+  const wth=curWeather();
+  let dx=(keys.right?1:0)-(keys.left?1:0);
+  let dy=(keys.down?1:0)-(keys.up?1:0);
+  if(dx||dy){
+    const len=Math.hypot(dx,dy); dx/=len; dy/=len;
+    const speed=S.inCar?5.4:S.inTaxi?6.2:3.4;
+    if(S.inCar){
+      if(S.fuel>0){
+        S.car.x=Math.max(40,Math.min(WORLD.w-40,S.car.x+dx*speed));
+        S.car.y=Math.max(40,Math.min(WORLD.h-40,S.car.y+dy*speed));
+        S.car.angle=Math.atan2(dy,dx);
+        S.fuel=Math.max(0,S.fuel-0.025*wth.fuel);
+        if(Math.random()<wth.slip) S.carHp=Math.max(15,S.carHp-0.4);
+      }
+      S.p.x=S.car.x; S.p.y=S.car.y;
+    } else if(S.inTaxi){
+      S.taxi.x=Math.max(40,Math.min(WORLD.w-40,S.taxi.x+dx*speed));
+      S.taxi.y=Math.max(40,Math.min(WORLD.h-40,S.taxi.y+dy*speed));
+      S.p.x=S.taxi.x; S.p.y=S.taxi.y;
+    } else {
+      S.p.x=Math.max(30,Math.min(WORLD.w-30,S.p.x+dx*speed));
+      S.p.y=Math.max(30,Math.min(WORLD.h-30,S.p.y+dy*speed));
+      S.p.angle=Math.atan2(dy,dx);
+    }
+  }
+
+  // حركة طاكسي تلقائية في الطريق
+  if(!S.inTaxi){
+    S.taxi.x+=S.taxi.vx;
+    if(S.taxi.x<220||S.taxi.x>1880) S.taxi.vx*=-1;
+  }
+
+  if(BARRAGE.cooldown>0) BARRAGE.cooldown--;
+  if(!S.barrageActive && BARRAGE.cooldown===0 && S.p.x>BARRAGE.x && S.p.x<BARRAGE.x+BARRAGE.w && S.p.y>BARRAGE.y && S.p.y<BARRAGE.y+BARRAGE.h){
+    S.barrageActive=true;
+    S.barrageAgency=Math.random()<0.6?"الدرك الوطني":"الشرطة";
+    log(`🚨 توقفت عند باراج ${S.barrageAgency}!`);
+  }
+
+  const b=nearBuilding();
+  const prompt=document.getElementById("hudPrompt");
+  if(b) prompt.textContent=`اضغط (تفاعل / اركب) لدخول ${b.name}`;
+  else if(S.inCar||S.inTaxi) prompt.textContent="اضغط (تفاعل / اركب) للنزول";
+  else if(Math.hypot(S.p.x-S.car.x,S.p.y-S.car.y)<75) prompt.textContent="اضغط (تفاعل / اركب) لركوب سيارتك";
+  else if(Math.hypot(S.p.x-S.taxi.x,S.p.y-S.taxi.y)<80) prompt.textContent="اضغط (تفاعل / اركب) لركوب الطاكسي";
+  else prompt.textContent="امشِ نحو المباني أو السيارة أو الباراج";
+
+  document.getElementById("barrageBox").style.display=S.barrageActive?"flex":"none";
+  document.getElementById("barrageTitle").textContent=`🚨 باراج ${S.barrageAgency}: مراقبة الوثائق!`;
+}
+
+function draw(){
+  const wth=curWeather(), w=curW();
+  const camX=Math.max(0,Math.min(WORLD.w-canvas.width, S.p.x-canvas.width/2));
+  const camY=Math.max(0,Math.min(WORLD.h-canvas.height, S.p.y-canvas.height/2));
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.save(); ctx.translate(-camX,-camY);
+
+  // أرضية + شوارع
+  ctx.fillStyle=wth.id==="snow"?"#cbd5e1":wth.id==="rain"?"#1e293b":"#1f362b";
+  ctx.fillRect(0,0,WORLD.w,WORLD.h);
+  ctx.fillStyle="#262c36";
+  ctx.fillRect(0,680,WORLD.w,120); // طريق رئيسي
+  ctx.fillRect(1140,0,120,WORLD.h); // محور عمودي
+  ctx.strokeStyle="#facc15"; ctx.setLineDash([22,18]); ctx.lineWidth=4;
+  ctx.beginPath(); ctx.moveTo(0,740); ctx.lineTo(WORLD.w,740); ctx.stroke(); ctx.setLineDash([]);
+
+  // باراج
+  ctx.fillStyle="#dc2626"; ctx.fillRect(BARRAGE.x,BARRAGE.y+45,BARRAGE.w,22);
+  ctx.fillStyle="#fff"; ctx.font="bold 16px system-ui"; ctx.fillText("BARRAGE / باراج",BARRAGE.x+20,BARRAGE.y+35);
+
+  // مباني
+  for(const b of BUILDINGS){
+    ctx.fillStyle=b.color; ctx.fillRect(b.x,b.y,b.w,b.h);
+    ctx.strokeStyle="#f8fafc"; ctx.lineWidth=3; ctx.strokeRect(b.x,b.y,b.w,b.h);
+    ctx.fillStyle="#fff"; ctx.font="bold 18px system-ui"; ctx.fillText(b.name,b.x+16,b.y+42);
+    ctx.fillStyle="#22c55e"; ctx.fillRect(b.x+b.w/2-22,b.y+b.h-10,44,10);
+  }
+
+  // سيارة اللاعب
+  ctx.save(); ctx.translate(S.car.x,S.car.y); ctx.rotate(S.car.angle);
+  ctx.fillStyle="#38bdf8"; ctx.fillRect(-24,-14,48,28);
+  ctx.fillStyle="#0f172a"; ctx.fillRect(4,-10,12,20);
+  ctx.restore();
+
+  // طاكسي
+  ctx.fillStyle="#facc15"; ctx.fillRect(S.taxi.x-24,S.taxi.y-14,48,28);
+  ctx.fillStyle="#0f172a"; ctx.font="bold 11px system-ui"; ctx.fillText("TAXI",S.taxi.x-15,S.taxi.y+4);
+
+  // اللاعب
+  if(!S.inCar && !S.inTaxi){
+    ctx.beginPath(); ctx.arc(S.p.x,S.p.y,13,0,Math.PI*2);
+    ctx.fillStyle="#22c55e"; ctx.fill(); ctx.strokeStyle="#fff"; ctx.lineWidth=3; ctx.stroke();
+  }
+  ctx.restore();
+
+  // طقس
+  if(wth.p!=="none"){
+    ctx.fillStyle=wth.p==="snow"?"rgba(255,255,255,.85)":"rgba(125,211,252,.65)";
+    for(const d of drops){
+      if(wth.p==="snow"){ ctx.beginPath(); ctx.arc(d.x,d.y,3,0,Math.PI*2); ctx.fill(); }
+      else ctx.fillRect(d.x,d.y,2,12);
+      d.y+=d.s; d.x+=wth.p==="snow"?Math.sin(d.y*.03):-2;
+      if(d.y>canvas.height){ d.y=-10; d.x=Math.random()*canvas.width; }
+    }
+  }
+}
+
+function renderTab(){
+  const box=document.getElementById("tabBody"), w=curW();
+  box.innerHTML="";
+  if(S.tab==="travel"){
+    WILAYAS.filter(x=>x.code!==w.code).forEach(t=>{
+      const d=document.createElement("div"); d.className="box";
+      d.innerHTML=`<div><strong>${t.code} - ${t.name}</strong><div class="muted">معامل الأسعار ${t.mult}</div></div>`;
+      const b=document.createElement("button"); b.className="b"; b.textContent="سفر";
+      b.onclick=()=>{
+        if(!S.inCar && !S.inTaxi) return log("اركب سيارتك أو الطاكسي للسفر.");
+        if(S.inCar && S.fuel<15) return log("وقود غير كافٍ.");
+        if(S.inCar) S.fuel-=15; else S.cash=Math.max(0,S.cash-3500);
+        S.loc=t.code; S.p.x=520; S.p.y=740; S.car.x=520; S.car.y=740; BARRAGE.cooldown=0;
+        tick(2); log(`وصلت إلى ولاية ${t.code} - ${t.name}.`); renderAll();
+      };
+      d.append(b); box.append(d);
     });
-
-    let state = load();
-    function load() { try { return { ...initState(), ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { return initState(); } }
-    function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
-    function curW() { return WILAYAS.find(w => w.code === state.loc) || WILAYAS[0]; }
-    function curWeather() { return WEATHERS[state.weatherIdx % WEATHERS.length]; }
-    function log(msg) { state.logs.unshift(`[ي${state.day} ${String(state.hour).padStart(2,"0")}:00] ${msg}`); state.logs = state.logs.slice(0, 40); }
-    function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
-
-    function tick(h) {
-      state.hour += h;
-      while (state.hour >= 24) {
-        state.hour -= 24; state.day += 1;
-        state.weatherIdx = (state.day - 1) % WEATHERS.length;
-        const inc = state.ownedBiz.reduce((s, id) => s + (BIZ.find(b => b.id === id)?.daily || 0), 0);
-        if (inc) { state.bank += inc; log(`إيداع يومي للمشاريع: +${inc.toLocaleString("ar-DZ")} دج.`); }
-      }
-    }
-
-    function triggerBarrageIfNeeded(forceType) {
-      if (state.barrage) return;
-      const chance = state.inCar ? 0.26 : 0.08;
-      if (!forceType && Math.random() >= chance) return;
-      const type = forceType || (Math.random() < 0.55 ? "الدرك الوطني" : "الشرطة");
-      state.barrage = { type };
-      log(`🚨 باراج ${type} على الطريق! قدّم وثائقك أو ادفع المخالفة.`);
-    }
-
-    let audioCtx = null, audioTimer = null, audioOn = false;
-    function toggleAudio() {
-      if (audioOn) { clearInterval(audioTimer); audioOn = false; document.getElementById("audioBtn").textContent = "♪ عرس"; return; }
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      if (!audioCtx) audioCtx = new Ctx();
-      const notes = [261.63, 293.66, 329.63, 392.0, 440.0];
-      let i = 0; audioOn = true; document.getElementById("audioBtn").textContent = "♪ شغّال";
-      audioTimer = setInterval(() => {
-        if (!audioOn) return;
-        const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
-        osc.type = "triangle"; osc.frequency.value = notes[i++ % notes.length];
-        g.gain.setValueAtTime(0.035, audioCtx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.22);
-        osc.connect(g); g.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + 0.23);
-      }, 270);
-    }
-
-    const canvas = document.getElementById("world"), ctx = canvas.getContext("2d");
-    const drops = Array.from({ length: 70 }, () => ({ x: Math.random() * 860, y: Math.random() * 470, s: 4 + Math.random() * 5 }));
-
-    function drawWorld() {
-      const wth = curWeather();
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = wth.id === "winter_snow" ? "#1e293b" : wth.id === "winter_rain" ? "#0f1e2e" : "#12241c";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // طرق
-      ctx.strokeStyle = wth.id === "winter_snow" ? "#cbd5e1" : "#334155";
-      ctx.lineWidth = 6;
-      for (let i = 0; i < WILAYAS.length - 1; i++) {
-        ctx.beginPath(); ctx.moveTo(WILAYAS[i].x, WILAYAS[i].y); ctx.lineTo(WILAYAS[i + 1].x, WILAYAS[i + 1].y); ctx.stroke();
-      }
-
-      // باراج مرئي قرب منتصف الخريطة
-      ctx.fillStyle = "#ef4444"; ctx.fillRect(410, 198, 44, 12);
-      ctx.fillStyle = "#fff"; ctx.font = "bold 10px system-ui"; ctx.fillText("باراج", 418, 193);
-
-      // الولايات
-      for (const w of WILAYAS) {
-        const isCur = w.code === state.loc;
-        ctx.beginPath(); ctx.arc(w.x, w.y, isCur ? 17 : 12, 0, Math.PI * 2);
-        ctx.fillStyle = isCur ? "#16a34a" : "#2563eb"; ctx.fill();
-        ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 2; ctx.stroke();
-        ctx.fillStyle = "#f8fafc"; ctx.font = "bold 11px system-ui"; ctx.fillText(`${w.code} ${w.name}`, w.x - 24, w.y - 20);
-      }
-
-      // سيارة اللاعب
-      ctx.fillStyle = "#38bdf8"; ctx.fillRect(state.carPos.x - 16, state.carPos.y - 10, 32, 20);
-      ctx.fillStyle = "#0f172a"; ctx.font = "bold 10px system-ui"; ctx.fillText("سيارة", state.carPos.x - 13, state.carPos.y + 4);
-
-      // طاكسي
-      ctx.fillStyle = "#facc15"; ctx.fillRect(state.taxiPos.x - 16, state.taxiPos.y - 10, 32, 20);
-      ctx.fillStyle = "#0f172a"; ctx.fillText("TAXI", state.taxiPos.x - 13, state.taxiPos.y + 4);
-
-      // اللاعب
-      if (!state.inCar) {
-        ctx.beginPath(); ctx.arc(state.player.x, state.player.y, 9, 0, Math.PI * 2);
-        ctx.fillStyle = "#22c55e"; ctx.fill(); ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
-      }
-
-      // مطر أو ثلج
-      if (wth.particles !== "none") {
-        ctx.fillStyle = wth.particles === "snow" ? "rgba(255,255,255,0.85)" : "rgba(125,211,252,0.65)";
-        for (const d of drops) {
-          if (wth.particles === "snow") { ctx.beginPath(); ctx.arc(d.x, d.y, 2.5, 0, Math.PI * 2); ctx.fill(); }
-          else { ctx.fillRect(d.x, d.y, 2, 9); }
-        }
-      }
-    }
-
-    setInterval(() => {
-      const wth = curWeather();
-      if (wth.particles === "none") return;
-      for (const d of drops) {
-        d.y += d.s; d.x += wth.particles === "snow" ? Math.sin(d.y * 0.03) : -1.5;
-        if (d.y > canvas.height) { d.y = -10; d.x = Math.random() * canvas.width; }
-      }
-      drawWorld();
-    }, 90);
-
-    function move(dx, dy) {
-      const wth = curWeather();
-      const speed = state.inCar ? 18 : 11;
-      if (state.inCar) {
-        if (state.fuel <= 0) return log("الوقود نفد! انزل أو اطلب طاكسي.");
-        state.carPos.x = Math.max(28, Math.min(canvas.width - 28, state.carPos.x + dx * speed));
-        state.carPos.y = Math.max(28, Math.min(canvas.height - 28, state.carPos.y + dy * speed));
-        state.player.x = state.carPos.x; state.player.y = state.carPos.y;
-        state.fuel = Math.max(0, state.fuel - 0.5 * wth.fuelMult);
-        if (Math.random() < wth.slip) { state.carHp = Math.max(15, state.carHp - 4); log("انزلاق بسبب الطقس (-4% حالة السيارة)."); }
-      } else {
-        state.player.x = Math.max(24, Math.min(canvas.width - 24, state.player.x + dx * speed));
-        state.player.y = Math.max(24, Math.min(canvas.height - 24, state.player.y + dy * speed));
-      }
-      for (const w of WILAYAS) {
-        if (dist(state.player, w) < 32 && w.code !== state.loc) {
-          state.loc = w.code; tick(1); log(`دخلت ولاية ${w.code} - ${w.name}.`); triggerBarrageIfNeeded();
-        }
-      }
-      render();
-    }
-
-    function travel(code, useTaxi) {
-      const dest = WILAYAS.find(w => w.code === code);
-      if (!dest || dest.code === state.loc) return;
-      const wth = curWeather();
-      if (useTaxi) {
-        if (state.cash < 3500) return log("كاش غير كافٍ للطاكسي.");
-        state.cash -= 3500; state.loc = dest.code;
-        state.player.x = dest.x; state.player.y = dest.y; state.taxiPos.x = dest.x + 28; state.taxiPos.y = dest.y;
-        if (!state.inCar) { state.carPos.x = dest.x - 32; state.carPos.y = dest.y; }
-        tick(2); log(`أوصلك الطاكسي إلى ${dest.name}.`);
-      } else {
-        if (!state.inCar) return log("اركب سيارتك أولاً!");
-        const need = Math.round(15 * wth.fuelMult);
-        if (state.fuel < need) return log(`الوقود غير كافٍ (${need}%).`);
-        state.fuel -= need; state.carHp = Math.max(15, state.carHp - 6); state.loc = dest.code;
-        state.carPos.x = dest.x; state.carPos.y = dest.y; state.player.x = dest.x; state.player.y = dest.y;
-        tick(2); log(`سافرت بسيارتك إلى ${dest.name} (${wth.label}).`);
-        triggerBarrageIfNeeded();
-      }
-      render();
-    }
-
-    function renderTab() {
-      const box = document.getElementById("tabBody"), w = curW();
-      box.innerHTML = "";
-      if (state.tab === "travel") {
-        WILAYAS.filter(x => x.code !== w.code).forEach(t => {
-          const el = document.createElement("div"); el.className = "item";
-          el.innerHTML = `<div><strong>${t.code} - ${t.name}</strong><div class="muted">سيارتك أو طاكسي</div></div>`;
-          const r = document.createElement("div"); r.style.display = "flex"; r.style.gap = "6px";
-          const b1 = document.createElement("button"); b1.className = "b"; b1.textContent = "سيارتي"; b1.onclick = () => travel(t.code, false);
-          const b2 = document.createElement("button"); b2.className = "a"; b2.textContent = "طاكسي"; b2.onclick = () => travel(t.code, true);
-          r.append(b1, b2); el.append(r); box.append(el);
-        });
-      }
-      if (state.tab === "jobs") {
-        JOBS.forEach(j => {
-          const active = state.job === j.id;
-          const el = document.createElement("div"); el.className = "item";
-          el.innerHTML = `<div><strong>${j.title}</strong><div class="muted">${j.desc} • ${j.pay.toLocaleString("ar-DZ")} دج • طاقة -${j.energy}%</div></div>`;
-          const btn = document.createElement("button"); btn.className = j.hard ? "a" : "b"; btn.textContent = active ? "مناوبة" : "التحاق";
-          btn.onclick = () => {
-            if (!active) { state.job = j.id; log(`التحقت بـ ${j.title}.`); render(); return; }
-            if (state.energy < j.energy) return log("طاقة غير كافية للعمل.");
-            state.energy -= j.energy; state.cash += j.pay; state.xp += j.xp; tick(j.hard ? 8 : 6);
-            log(`أنهيت ${j.title} (+${j.pay.toLocaleString("ar-DZ")} دج).`); render();
-          };
-          el.append(btn); box.append(el);
-        });
-      }
-      if (state.tab === "biz") {
-        BIZ.forEach(b => {
-          const owned = state.ownedBiz.includes(b.id);
-          const el = document.createElement("div"); el.className = "item";
-          el.innerHTML = `<div><strong>${b.title}</strong><div class="muted">${b.cost.toLocaleString("ar-DZ")} دج • يومي +${b.daily.toLocaleString("ar-DZ")} دج</div></div>`;
-          const btn = document.createElement("button"); btn.className = owned ? "p" : "g";
-          btn.textContent = owned ? (b.id === "wedding" ? "إحياء عرس" : "إدارة") : "فتح";
-          btn.onclick = () => {
-            if (!owned) { if (state.cash < b.cost) return log("كاش غير كافٍ."); state.cash -= b.cost; state.ownedBiz.push(b.id); log(`افتتحت ${b.title}.`); render(); return; }
-            if (state.energy < 15) return log("طاقة غير كافية.");
-            state.energy -= 15; state.cash += b.eventPay; state.xp += 25; tick(4);
-            if (b.id === "wedding" && !state.permits.includes("hall_doc") && Math.random() < 0.25) triggerBarrageIfNeeded("الشرطة");
-            log(`${b.title}: نشاط ناجح (+${b.eventPay.toLocaleString("ar-DZ")} دج).`); render();
-          };
-          el.append(btn); box.append(el);
-        });
-      }
-      if (state.tab === "trade") {
-        GOODS.forEach(g => {
-          const price = Math.round((g.base * w.mult) / 50) * 50, own = state.inv[g.id] || 0;
-          const el = document.createElement("div"); el.className = "item";
-          el.innerHTML = `<div><strong>${g.name}</strong> <span class="pill">معك: ${own}</span><div class="muted">${price.toLocaleString("ar-DZ")} دج</div></div>`;
-          const r = document.createElement("div"); r.style.display = "flex"; r.style.gap = "6px";
-          const buy = document.createElement("button"); buy.className = "g"; buy.textContent = "شراء";
-          buy.onclick = () => { if (state.cash < price) return log("كاش غير كافٍ."); state.cash -= price; state.inv[g.id] = own + 1; state.xp += 5; render(); };
-          const sell = document.createElement("button"); sell.className = "b"; sell.textContent = "بيع";
-          sell.onclick = () => { if (own <= 0) return log("ما عندكش."); state.inv[g.id] = own - 1; state.cash += price; state.xp += 10; render(); };
-          r.append(buy, sell); el.append(r); box.append(el);
-        });
-      }
-      if (state.tab === "law") {
-        PERMITS.forEach(p => {
-          const has = state.permits.includes(p.id);
-          const el = document.createElement("div"); el.className = "item";
-          el.innerHTML = `<div><strong>${p.title}</strong><div class="muted">${p.cost.toLocaleString("ar-DZ")} دج</div></div>`;
-          const btn = document.createElement("button"); btn.className = "t"; btn.disabled = has; btn.textContent = has ? "سارية" : "استخراج";
-          btn.onclick = () => { if (state.cash < p.cost) return log("كاش غير كافٍ."); state.cash -= p.cost; state.permits.push(p.id); log(`استخرجت ${p.title}.`); render(); };
-          el.append(btn); box.append(el);
-        });
-        const sim = document.createElement("div"); sim.className = "item";
-        sim.innerHTML = `<div><strong>اختبار باراج درك/شرطة</strong><div class="muted">افتح حاجز تفتيش الآن</div></div>`;
-        const b = document.createElement("button"); b.className = "r"; b.textContent = "باراج"; b.onclick = () => { triggerBarrageIfNeeded("الدرك الوطني"); render(); };
-        sim.append(b); box.append(sim);
-      }
-    }
-
-    function render() {
-      const cur = curW(), wth = curWeather();
-      document.getElementById("locVal").textContent = `${cur.code} - ${cur.name}`;
-      document.getElementById("moneyVal").textContent = `${Math.round(state.cash/1000)}k / ${Math.round(state.bank/1000)}k`;
-      document.getElementById("carVal").textContent = `${Math.round(state.fuel)}% / ${state.carHp}%`;
-      document.getElementById("xpVal").textContent = `${state.energy}% • ${state.xp}`;
-      document.getElementById("jobVal").textContent = `${JOBS.find(j => j.id === state.job)?.title.replace("تجنيد: ","") || "حر"} • ${state.fines}`;
-      document.getElementById("clockPill").textContent = `اليوم ${state.day} • ${String(state.hour).padStart(2,"0")}:00`;
-      document.getElementById("weatherPill").textContent = wth.label;
-      document.getElementById("modeText").textContent = state.inCar ? "الوضع: داخل سيارتك" : "الوضع: ماشي على رجليك";
-      document.getElementById("barrageBanner").style.display = state.barrage ? "flex" : "none";
-      if (state.barrage) document.getElementById("barrageText").textContent = `🚨 باراج ${state.barrage.type}: مراقبة الوثائق!`;
-      document.getElementById("logBox").innerHTML = state.logs.map(l => `<div>${l}</div>`).join("");
-      drawWorld(); renderTab(); save();
-    }
-
-    document.querySelectorAll("[data-dir]").forEach(btn => {
-      const m = { up:[0,-1], down:[0,1], left:[-1,0], right:[1,0] };
-      btn.onclick = () => move(...m[btn.dataset.dir]);
+  }
+  if(S.tab==="jobs"){
+    JOBS.forEach(j=>{
+      const d=document.createElement("div"); d.className="box";
+      d.innerHTML=`<div><strong>${j.title}</strong><div class="muted">${j.pay.toLocaleString("ar-DZ")} دج • طاقة -${j.en}%</div></div>`;
+      const b=document.createElement("button"); b.className=j.hard?"a":"b"; b.textContent=S.job===j.id?"مناوبة":"توظيف";
+      b.onclick=()=>{
+        if(S.job!==j.id){ S.job=j.id; log(`تم توظيفك في ${j.title}.`); renderAll(); return; }
+        if(S.energy<j.en) return log("طاقة غير كافية.");
+        S.energy-=j.en; S.cash+=j.pay; S.xp+=j.xp; tick(j.hard?8:6);
+        log(`أنهيت مناوبة ${j.title} (+${j.pay.toLocaleString("ar-DZ")} دج).`); renderAll();
+      };
+      d.append(b); box.append(d);
     });
-    window.addEventListener("keydown", e => {
-      if (e.key === "ArrowUp") move(0,-1); if (e.key === "ArrowDown") move(0,1);
-      if (e.key === "ArrowLeft") move(-1,0); if (e.key === "ArrowRight") move(1,0);
+  }
+  if(S.tab==="biz"){
+    BIZ.forEach(z=>{
+      const own=S.ownedBiz.includes(z.id);
+      const d=document.createElement("div"); d.className="box";
+      d.innerHTML=`<div><strong>${z.title}</strong><div class="muted">${z.cost.toLocaleString("ar-DZ")} دج • يومي +${z.daily.toLocaleString("ar-DZ")}</div></div>`;
+      const b=document.createElement("button"); b.className=own?"p":"g"; b.textContent=own?"تشغيل":"فتح";
+      b.onclick=()=>{
+        if(!own){ if(S.cash<z.cost) return log("كاش غير كافٍ."); S.cash-=z.cost; S.ownedBiz.push(z.id); log(`افتتحت ${z.title}.`); renderAll(); return; }
+        if(S.energy<15) return log("طاقة غير كافية.");
+        S.energy-=15; S.cash+=z.pay; S.xp+=25; tick(4);
+        if(z.id==="wedding") toggleAudio();
+        log(`${z.title}: نشاط ناجح (+${z.pay.toLocaleString("ar-DZ")} دج).`); renderAll();
+      };
+      d.append(b); box.append(d);
     });
-    document.getElementById("carBtn").onclick = () => {
-      if (!state.inCar && dist(state.player, state.carPos) > 75) { state.carPos.x = state.player.x + 22; state.carPos.y = state.player.y; }
-      state.inCar = !state.inCar; log(state.inCar ? "ركبت سيارتك." : "نزلت من السيارة."); render();
-    };
-    document.getElementById("taxiBtn").onclick = () => {
-      if (state.cash < 3500) return log("كاش غير كافٍ للطاكسي.");
-      state.cash -= 3500; state.inCar = false; state.taxiPos.x = state.player.x; state.taxiPos.y = state.player.y;
-      log("جاك طاكسي (-3,500 دج)."); render();
-    };
-    document.getElementById("refuelBtn").onclick = () => { if (state.cash < 2500) return log("كاش غير كافٍ."); state.cash -= 2500; state.fuel = 100; log("ملأت الوقود."); render(); };
-    document.getElementById("restBtn").onclick = () => { if (state.cash < 1200) return log("كاش غير كافٍ."); state.cash -= 1200; state.energy = 100; tick(3); log("استرحت."); render(); };
-    document.getElementById("repairBtn").onclick = () => { if (state.cash < 2000) return log("كاش غير كافٍ."); state.cash -= 2000; state.carHp = 100; log("صيانة السيارة 100%."); render(); };
-    document.getElementById("weatherBtn").onclick = () => { state.weatherIdx = (state.weatherIdx + 1) % WEATHERS.length; log(`تبدّل الطقس إلى ${curWeather().label}.`); render(); };
-    document.getElementById("checkPapersBtn").onclick = () => {
-      const ok = state.permits.includes("car_doc") || ["gendarme","police"].includes(state.job);
-      if (ok) { state.barrage = null; log("الوثائق سليمة، تم السماح بالمرور."); }
-      else { state.cash = Math.max(0, state.cash - 4000); state.fines += 1; state.barrage = null; log("تنقصك وثائق السيارة: مخالفة -4,000 دج."); }
-      render();
-    };
-    document.getElementById("payFineBtn").onclick = () => { state.cash = Math.max(0, state.cash - 4000); state.fines += 1; state.barrage = null; log("دفعت مخالفة الباراج (-4,000 دج)."); render(); };
-    document.getElementById("audioBtn").onclick = toggleAudio;
-    document.getElementById("resetBtn").onclick = () => { if (audioOn) toggleAudio(); localStorage.removeItem(KEY); state = initState(); render(); };
-    document.querySelectorAll(".tab").forEach(btn => {
-      btn.onclick = () => { document.querySelectorAll(".tab").forEach(b => b.classList.remove("active")); btn.classList.add("active"); state.tab = btn.dataset.tab; renderTab(); };
+  }
+  if(S.tab==="trade"){
+    GOODS.forEach(g=>{
+      const pr=Math.round((g.base*w.mult)/50)*50, own=S.inv[g.id]||0;
+      const d=document.createElement("div"); d.className="box";
+      d.innerHTML=`<div><strong>${g.name}</strong> <span class="muted">(${own})</span><div class="muted">${pr.toLocaleString("ar-DZ")} دج</div></div>`;
+      const r=document.createElement("div"); r.style.display="flex"; r.style.gap="4px";
+      const buy=document.createElement("button"); buy.className="g"; buy.textContent="شراء";
+      buy.onclick=()=>{ if(S.cash<pr) return log("كاش غير كافٍ."); S.cash-=pr; S.inv[g.id]=own+1; renderAll(); };
+      const sell=document.createElement("button"); sell.className="b"; sell.textContent="بيع";
+      sell.onclick=()=>{ if(own<=0) return log("ما عندكش."); S.inv[g.id]=own-1; S.cash+=pr; renderAll(); };
+      r.append(buy,sell); d.append(r); box.append(d);
     });
+  }
+  if(S.tab==="law"){
+    PERMITS.forEach(p=>{
+      const has=S.permits.includes(p.id);
+      const d=document.createElement("div"); d.className="box";
+      d.innerHTML=`<div><strong>${p.title}</strong><div class="muted">${p.cost.toLocaleString("ar-DZ")} دج</div></div>`;
+      const b=document.createElement("button"); b.className="t"; b.disabled=has; b.textContent=has?"سارية":"استخراج";
+      b.onclick=()=>{ if(S.cash<p.cost) return log("كاش غير كافٍ."); S.cash-=p.cost; S.permits.push(p.id); log(`استخرجت ${p.title}.`); renderAll(); };
+      d.append(b); box.append(d);
+    });
+  }
+  if(S.tab==="bank"){
+    const d=document.createElement("div"); d.className="box";
+    d.innerHTML=`<div><strong>تحويل بنكي (10,000 دج)</strong></div>`;
+    const r=document.createElement("div"); r.style.display="flex"; r.style.gap="4px";
+    const dep=document.createElement("button"); dep.className="g"; dep.textContent="إيداع";
+    dep.onclick=()=>{ if(S.cash<10000) return log("كاش غير كافٍ."); S.cash-=10000; S.bank+=10000; renderAll(); };
+    const wit=document.createElement("button"); wit.className="b"; wit.textContent="سحب";
+    wit.onclick=()=>{ if(S.bank<10000) return log("بنك غير كافٍ."); S.bank-=10000; S.cash+=10000; renderAll(); };
+    r.append(dep,wit); d.append(r); box.append(d);
+  }
+}
 
-    render();
-  </script>
+function renderLog(){ document.getElementById("logBox").innerHTML=S.logs.map(x=>`<div>${x}</div>`).join(""); }
+function renderAll(){
+  const w=curW(), wth=curWeather();
+  document.getElementById("hudLoc").textContent=`${w.code} ${w.name}`;
+  document.getElementById("hudCash").textContent=`${S.cash.toLocaleString("ar-DZ")} دج`;
+  document.getElementById("hudBank").textContent=`بنك: ${S.bank.toLocaleString("ar-DZ")}`;
+  document.getElementById("hudFuel").textContent=`⛽ ${Math.round(S.fuel)}%`;
+  document.getElementById("hudEnergy").textContent=`⚡ ${S.energy}%`;
+  document.getElementById("hudWeather").textContent=wth.label;
+  document.getElementById("hudTime").textContent=`ي${S.day} ${String(S.hour).padStart(2,"0")}:00`;
+  document.getElementById("hudMode").textContent=S.inTaxi?"🚕 داخل طاكسي":S.inCar?"🚗 داخل سيارتك":"🚶 ماشي";
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab===S.tab));
+  renderTab(); renderLog(); save();
+}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{ S.tab=t.dataset.tab; renderAll(); });
+
+let frame=0;
+function loop(){
+  update(); draw();
+  if(++frame%25===0){
+    document.getElementById("hudFuel").textContent=`⛽ ${Math.round(S.fuel)}%`;
+    document.getElementById("hudMode").textContent=S.inTaxi?"🚕 داخل طاكسي":S.inCar?"🚗 داخل سيارتك":"🚶 ماشي";
+  }
+  requestAnimationFrame(loop);
+}
+renderAll(); loop();
+</script>
 </body>
 </html>
