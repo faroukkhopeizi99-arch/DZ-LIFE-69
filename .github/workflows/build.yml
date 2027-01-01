@@ -26,8 +26,8 @@ jobs:
           from pathlib import Path
 
           sources = [
-              "https://raw.githubusercontent.com/AbderrahmeneDZ/Wilaya-Of-Algeria/master/json/communes.json",
               "https://raw.githubusercontent.com/othmanus/algeria-cities/master/json/algeria_cities.json",
+              "https://raw.githubusercontent.com/AbderrahmeneDZ/Wilaya-Of-Algeria/master/json/communes.json",
           ]
 
           raw_data = None
@@ -47,16 +47,28 @@ jobs:
           for idx, item in enumerate(items, start=1):
               if not isinstance(item, dict):
                   continue
-              coords = item.get("coordinates")
-              if not isinstance(coords, dict):
-                  coords = {
-                      "lat": item.get("lat") or item.get("latitude") or 0.0,
-                      "lng": item.get("lng") or item.get("lon") or item.get("longitude") or 0.0,
-                  }
+              name_ar = (
+                  item.get("commune_name")
+                  or item.get("name_ar")
+                  or item.get("commune_name_ar")
+                  or item.get("ar_name")
+                  or item.get("name")
+                  or f"Commune {idx}"
+              )
+              name_fr = (
+                  item.get("commune_name_ascii")
+                  or item.get("name_fr")
+                  or item.get("commune_name_fr")
+                  or item.get("name")
+                  or ""
+              )
+              lat = item.get("lat") or item.get("latitude") or 0.0
+              lng = item.get("lng") or item.get("lon") or item.get("longitude") or 0.0
+              coords = item.get("coordinates") if isinstance(item.get("coordinates"), dict) else {"lat": lat, "lng": lng}
               normalized.append({
                   "id": item.get("id") or item.get("code") or idx,
-                  "name_ar": item.get("name_ar") or item.get("commune_name_ar") or item.get("ar_name") or item.get("name") or f"Commune {idx}",
-                  "name_fr": item.get("name_fr") or item.get("commune_name_fr") or item.get("name") or "",
+                  "name_ar": name_ar,
+                  "name_fr": name_fr,
                   "wilaya_code": str(item.get("wilaya_code") or item.get("wilaya_id") or "").zfill(2),
                   "coordinates": coords,
               })
