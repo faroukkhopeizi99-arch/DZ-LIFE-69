@@ -8,20 +8,57 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
+      - name: Fetch Algerian communes data
+        run: |
+          python - <<'EOF'
+          import json, urllib.request
+          from pathlib import Path
+
+          sources = [
+              "https://raw.githubusercontent.com/AbderrahmeneDZ/Wilaya-Of-Algeria/master/json/communes.json",
+              "https://raw.githubusercontent.com/othmanus/algeria-cities/master/json/algeria_cities.json",
+          ]
+
+          raw_data = None
+          for url in sources:
+              try:
+                  with urllib.request.urlopen(url, timeout=20) as resp:
+                      raw_data = json.loads(resp.read().decode("utf-8"))
+                  break
+              except Exception:
+                  continue
+
+          if raw_data is None:
+              raise SystemExit("تعذر تحميل قائمة البلديات من المصادر المتاحة.")
+
+          target = Path("World_Data/Communes/communes.json")
+          target.write_text(
+              json.dumps(raw_data, ensure_ascii=False, indent=2),
+              encoding="utf-8"
+          )
+          print(f"Saved {len(raw_data) if isinstance(raw_data, list) else 'data'} entries.")
+          EOF
+
       - name: Validate and build
         working-directory: World_Data/Communes
         run: |
           python validate.py
           python build_game_data.py
-      - name: Commit generated file
+
+      - name: Commit generated files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add World_Data/Communes/communes_game.json
-          git diff --staged --quiet || git commit -m "Update communes_game.json"
-          git push
+          git add World_Data/Communes/communes.json World_Data/Communes/communes_game.json
+          git diff --staged --quiet || (git commit -m "Auto-populate communes and rebuild game data" && git pull --rebase origin main && git push)
